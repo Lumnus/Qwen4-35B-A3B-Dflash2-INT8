@@ -14,5 +14,5 @@ README and config edits made here are what the Hugging Face upload publishes: th
 ## Conventions
 
 1. No internal hostnames, paths, tracker labels or session references in any file here: everything is public.
-2. The target model's checkpoint: `Lumnus/Qwen4-35B-A3B-W4A8-AutoRound`. The engine and run kit: https://github.com/Lumnus/b70-flash-next/tree/v0.35.0-b70.8 (release `v0.35.0-b70.8`).
+2. The target model's checkpoint: `Lumnus/Qwen4-35B-A3B-W4A8-AutoRound`. The engine and run kit: https://github.com/Lumnus/b70-flash-next (`main`).
 3. Direct to `main`, no private branches. This repository is canonical on Forgejo and mirrored to GitHub; push to Forgejo only.

@@ -22,13 +22,13 @@ INT8 (W8A8) DFlash2 draft model for [Qwen/Qwen4-35B-A3B](https://huggingface.co/
 
 The INT8 drafter gives small, acceptable improvements over the BF16 one: 34 % smaller file, more KV cache room, acceptance level and code decode slightly higher (table below).
 
-## Who it is for
+## Where it runs
 
-Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next/tree/v0.35.0-b70.8) (release `v0.35.0-b70.8`, which carries the presets), together with [Lumnus/Qwen4-35B-A3B-W4A8-AutoRound](https://huggingface.co/Lumnus/Qwen4-35B-A3B-W4A8-AutoRound). Useful on other INT8-capable GPUs (Intel, AMD, NVIDIA Ampere and newer) with any engine that supports DFlash2 and captures the target's hidden states the SGLang way (kept in `config.json`).
+Universal, not tied to any one engine or GPU: any INT8-capable GPU (Intel, AMD, NVIDIA Ampere and newer) with any engine that supports DFlash2 and captures the target's hidden states the SGLang way (kept in `config.json`). Pairs with [Lumnus/Qwen4-35B-A3B-W4A8-AutoRound](https://huggingface.co/Lumnus/Qwen4-35B-A3B-W4A8-AutoRound) or any other quantization of the base. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) uses it in its `q4m*-l35d8d-8` presets.
 
 ## Quick start
 
-The `q4m*-l35d8d-8` presets on the kit's `v0.35.0-b70.8` branch use it. Generic path, 7 draft tokens, draft tensor parallel equal to the target's:
+Generic path, 7 draft tokens, draft tensor parallel equal to the target's:
 
 ```bash
 vllm serve <target> --speculative-config '{"method":"dflash","model":"Lumnus/Qwen4-35B-A3B-Dflash2-INT8","num_speculative_tokens":7,"draft_tensor_parallel_size":<cards>}'
